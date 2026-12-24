@@ -1,0 +1,11 @@
+# Install a compatible PyTorch / torchvision pair for your CUDA version first.
+torch>=2.8,<3
+torchvision>=0.23,<1
+einops>=0.8,<1
+numpy>=2.0,<3
+Pillow>=10
+PyYAML>=6
+tqdm>=4.66
+lpips==0.1.4
+opencv-python-headless>=4.10
+# Optional: install wandb to enable train.py --wandb.

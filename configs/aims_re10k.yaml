@@ -1,0 +1,56 @@
+# RealEstate10K, AIMS G=12 / K=5 / L=256.
+# K excludes the anchor. Increasing K does not change the decoder sequence length.
+sampling:
+  num_anchors: 12
+  num_neighbors: 5
+  translation_weight: 1.0
+  rotation_weight: 0.25
+
+model:
+  image_size: 256
+  patch_size: 8
+  dim: 768
+  head_dim: 64
+  encoder_layers: 12
+  decoder_layers: 12
+  num_group_tokens: 256
+  group_chunk_size: 1
+  gradient_checkpointing: true
+
+data:
+  scene_scale_factor: 1.35
+  view_cap:
+    re10k: 104
+    scannet: 100
+    dl3dv: 104
+  dl3dv_image_subdir: images_4
+  workers: 2
+
+training:
+  init_checkpoint: checkpoints/scene_encoder_decoder_256.pt
+  seed: 42
+  epochs: 20
+  batch_size: 25  # Per GPU on the four-GPU reference run. Lower for smaller GPUs.
+  val_batch_size: 20
+  grad_accum_steps: 1
+  num_targets: 8
+  target_chunk_size: 4
+  encoder_lr: 0.0002
+  decoder_lr: 0.00005
+  min_lr_ratio: 0.05
+  warmup_steps: 500
+  betas: [0.9, 0.95]
+  weight_decay: 0.05
+  grad_clip_norm: 1.0
+  lpips_weight: 0.5
+
+  # Overrides for --from_scratch or init_checkpoint: null.
+  from_scratch:
+    epochs: 150
+    encoder_lr: 0.0004
+    decoder_lr: 0.0004
+    warmup_steps: 3000
+
+evaluation:
+  num_targets: 8
+  target_chunk_size: 1
